@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerDev | Accelerate Your Career Growth</title>
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap)" rel="stylesheet">
+    <style>
+        /* ========================================
+           CSS CUSTOM PROPERTIES & RESET
+           ======================================== */
+        :root {
+            /* Primary Colors */
+            --primary-600: #4f46e5;
+            --primary-500: #6366f1;
+            --primary-400: #818cf8;
+            --primary-100: #e0e7ff;
+            
+            /* Secondary Colors */
+            --secondary-600: #0891b2;
+            --secondary-500: #06b6d4;
+            
+            /* Neutral Colors */
+            --gray-900: #111827;
+            --gray-800: #1f2937;
+            --gray-700: #374151;
+            --gray-600: #4b5563;
+            --gray-500: #6b7280;
+            --gray-400: #9ca3af;
+            --gray-300: #d1d5db;
+            --gray-200: #e5e7eb;
+            --gray-100: #f3f4f6;
+            --gray-50: #f9fafb;
+            --white: #ffffff;
+            
+            /* Accent Colors */
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-dark: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            
+            /* Glassmorphism */
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            
+            /* Spacing */
+            --section-padding: 6rem;
+            --container-max: 1280px;
+            
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-base: 300ms ease;
+            --transition-slow: 500ms ease;
+            
+            /* Border Radius */
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+            --radius-full: 9999px;
+        }
+
+        /* Reset */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-700);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+
+        input {
+            font-family: inherit;
+            border: none;
+            outline: none;
+        }
+
+        /* ========================================
+           UTILITY CLASSES
+           ======================================== */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: var(--section-padding) 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary-600);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            font-weight: 800;
+            color: var(--gray-900);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--gray-500);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-base);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--gray-700);
+            border: 2px solid var(--gray-200);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-500);
+            color: var(--primary-600);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary-600);
+        }
+
+        /* Fade-in Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ========================================
+           NAVIGATION
+           ======================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all var(--transition-base);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 0.75rem 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            transition: color var(--transition-base);
+        }
+
+        .navbar.scrolled .logo {
+            color: var(--gray-900);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+            transition: color var(--transition-fast);
+            position: relative;
+        }
+
+        .navbar.scrolled .nav-link {
+            color: var(--gray-600);
+        }
+
+        .nav-link:hover {
+            color: var(--white);
+        }
+
+        .navbar.scrolled .nav-link:hover {
+            color: var(--primary-600);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-500);
+            transition: width var(--transition-fast);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-signin {
+            padding: 0.625rem 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-full);
+            transition: all var(--transition-base);
+        }
+
+        .navbar.scrolled .btn-signin {
+            background: var(--gradient-primary);
+            border-color: transparent;
+        }
+
+        .btn-signin:hover {
+            background: var(--white);
+            color: var(--primary-600);
+            border-color: var(--white);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: transparent;
+            padding: 0.5rem;
+        }
+
+        .menu-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            border-radius: 2px;
+            transition: all var(--transition-base);
+        }
+
+        .navbar.scrolled .menu-toggle span {
+            background: var(--gray-700);
+        }
+
+        /* ========================================
+           HERO SECTION
+           ======================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--gradient-dark);
+            position: relative;
+            overflow: hidden;
+            padding-top: 5rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(240, 147, 251, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(118, 75, 162, 0.2) 0%, transparent 40%);
+            animation: gradientPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes gradientPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Animated Background Shapes */
+        .hero-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary-500);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--secondary-500);
+            bottom: -50px;
+            left: -50px;
+            animation-delay: -5s;
+        }
+
+        .shape-3 {
+            width: 200px;
+            height: 200px;
+            background: #f093fb;
+            top: 50%;
+            left: 60%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -30px) rotate(5deg); }
+            50% { transform: translate(-10px, 20px) rotate(-5deg); }
+            75% { transform: translate(15px, 10px) rotate(3deg); }
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            color: var(--white);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #818cf8 0%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border-radius: var(--radius-2xl);
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--secondary-500) 100%);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='[w3.org](http://www.w3.org/2000/svg)'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-image-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-image-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-image-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Floating Cards */
+        .floating-card {
+            position: absolute;
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 1rem 1.25rem;
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        .floating-card-1 {
+            top: -20px;
+            left: -40px;
+            animation-delay: 0s;
+        }
+
+        .floating-card-2 {
+            bottom: 40px;
+            right: -30px;
+            animation-delay: -2s;
+        }
+
+        .floating-card-3 {
+            top: 50%;
+            right: -60px;
+            animation-delay: -4s;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .floating-card-icon.purple {
+            background: var(--primary-100);
+        }
+
+        .floating-card-icon.green {
+            background: #d1fae5;
+        }
+
+        .floating-card-icon.orange {
+            background: #fef3c7;
+        }
+
+        .floating-card-text {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .floating-card-subtext {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* ========================================
+           FEATURES SECTION
+           ======================================== */
+        .features {
+            background: var(--gray-50);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            text-align: center;
+            transition: all var(--transition-base);
+            border: 1px solid var(--gray-100);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform var(--transition-base);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1.5rem;
+            background: var(--primary-100);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            transition: all var(--transition-base);
+        }
+
+        .feature-card:hover .feature-icon {
+            background: var(--gradient-primary);
+            transform: scale(1.1);
+        }
+
+        .feature-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-description {
+            font-size: 0.9375rem;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        /* ========================================
+           CAMPUSES SECTION
+           ======================================== */
+        .campuses-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .campus-card {
+            position: relative;
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .campus-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .campus-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: var(--gradient-primary);
+        }
+
+        .campus-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.8) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            transition: all var(--transition-base);
+        }
+
+        .campus-card:hover .campus-overlay {
+            background: linear-gradient(180deg, rgba(102, 126, 234, 0.3) 0%, rgba(0, 0, 0, 0.9) 100%);
+        }
+
+        .campus-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.25rem;
+        }
+
+        .campus-location {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .campus-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.375rem 0.75rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary-600);
+        }
+
+        /* ========================================
+           COURSES SECTION
+           ======================================== */
+        .courses {
+            background: var(--gray-50);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            transition: all var(--transition-base);
+            border: 1px solid var(--gray-100);
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .course-image {
+            height: 160px;
+            background: var(--gradient-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+        }
+
+        .course-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            z-index: 1;
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.25rem 0.625rem;
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            z-index: 1;
+        }
+
+        .course-badge.popular {
+            color: var(--warning);
+        }
+
+        .course-badge.new {
+            color: var(--success);
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-category {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary-600);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-title {
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .course-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.8125rem;
+            color: var(--gray-500);
+        }
+
+        .course-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        /* ========================================
+           EVENTS SECTION
+           ======================================== */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+            border: 1px solid var(--gray-100);
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .event-image {
+            height: 200px;
+            background: var(--gradient-primary);
+            position: relative;
+        }
+
+        .event-date {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 0.75rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .event-date-day {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-600);
+            line-height: 1;
+        }
+
+        .event-date-month {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+        }
+
+        .event-content {
+            padding: 1.5rem;
+        }
+
+        .event-type {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--primary-100);
+            color: var(--primary-600);
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .event-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .event-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        .event-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* ========================================
+           ACHIEVEMENTS SECTION
+           ======================================== */
+        .achievements {
+            background: var(--gradient-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievements::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 10% 90%, rgba(102, 126, 234, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(240, 147, 251, 0.15) 0%, transparent 40%);
+        }
+
+        .achievements .section-header {
+            position: relative;
+            z-index: 1;
+        }
+
+        .achievements .section-title {
+            color: var(--white);
+        }
+
+        .achievements .section-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-xl);
+            backdrop-filter: blur(10px);
+            transition: all var(--transition-base);
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-8px);
+        }
+
+        .stat-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1.5rem;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .stat-title {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+        }
+
+        /* ========================================
+           COMMUNITY SECTION
+           ======================================== */
+        .community {
+            background: var(--gray-50);
+        }
+
+        .community-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .community-text h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .community-text p {
+            font-size: 1.125rem;
+            color: var(--gray-600);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .community-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .community-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .community-feature-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+        }
+
+        .community-feature-icon svg {
+            width: 14px;
+            height: 14px;
+            color: var(--white);
+        }
+
+        .community-feature span {
+            font-size: 1rem;
+            color: var(--gray-700);
+        }
+
+        .community-visual {
+            position: relative;
+        }
+
+        .community-image {
+            width: 100%;
+            height: 450px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-2xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .community-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='[w3.org](http://www.w3.org/2000/svg)'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .community-avatars {
+            display: flex;
+            margin-left: 0.5rem;
+        }
+
+        .community-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            background: var(--gradient-primary);
+            margin-left: -0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .community-avatar:first-child {
+            margin-left: 0;
+        }
+
+        .community-avatar.more {
+            background: var(--gray-800);
+            font-size: 0.75rem;
+        }
+
+        .community-stats-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .community-count {
+            font-size: 0.9375rem;
+            color: var(--gray-600);
+        }
+
+        .community-count strong {
+            color: var(--gray-900);
+        }
+
+        /* ========================================
+           NEWSLETTER SECTION
+           ======================================== */
+        .newsletter {
+            background: var(--white);
+        }
+
+        .newsletter-card {
+            background: var(--gradient-primary);
+            border-radius: var(--radius-2xl);
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .newsletter-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .newsletter-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-description {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            font-size: 1rem;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            color: var(--gray-900);
+        }
+
+        .newsletter-input::placeholder {
+            color: var(--gray-400);
+        }
+
+        .newsletter-btn {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            background: var(--gray-900);
+            color: var(--white);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-base);
+        }
+
+        .newsletter-btn:hover {
+            background: var(--gray-800);
+            transform: translateY(-2px);
+        }
+
+        .newsletter-note {
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ========================================
+           CTA / CONSULTING SECTION
+           ======================================== */
+        .consulting {
+            background: var(--gray-50);
+        }
+
+        .consulting-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--white);
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .consulting-content {
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .consulting-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--success);
+            color: var(--white);
+            border-radius: var(--radius-full);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            width: fit-content;
+        }
+
+        .consulting-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .consulting-description {
+            font-size: 1.125rem;
+            color: var(--gray-600);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .consulting-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .consulting-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9375rem;
+            color: var(--gray-700);
+        }
+
+        .consulting-feature-icon {
+            color: var(--success);
+        }
+
+        .consulting-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .consulting-visual {
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .consulting-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='[w3.org](http://www.w3.org/2000/svg)'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .consulting-image-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: var(--white);
+            padding: 3rem;
+        }
+
+        .consulting-image-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .consulting-image-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* ========================================
+           FOOTER
+           ======================================== */
+        .footer {
+            background: var(--gray-900);
+            color: var(--gray-400);
+            padding-top: 5rem;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 3rem;
+            padding-bottom: 4rem;
+            border-bottom: 1px solid var(--gray-800);
+        }
+
+        .footer-brand {
+            padding-right: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .footer-description {
+            font-size: 0.9375rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--gray-800);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+            transition: all var(--transition-base);
+        }
+
+        .social-link:hover {
+            background: var(--primary-600);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+        }
+
+        .footer-link {
+            font-size: 0.9375rem;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-link:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .footer-copyright {
+            font-size: 0.875rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-legal a {
+            font-size: 0.875rem;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-legal a:hover {
+            color: var(--white);
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+           ======================================== */
+        @media (max-width: 1200px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-main {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-brand {
+                grid-column: span 3;
+                padding-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            :root {
+                --section-padding: 4rem;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 300px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 5rem 2rem 2rem;
+                gap: 1.5rem;
+                transition: right var(--transition-base);
+                box-shadow: var(--shadow-2xl);
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-menu .nav-link {
+                color: var(--gray-700);
+                font-size: 1.0625rem;
+            }
+
+            .nav-menu .nav-link:hover {
+                color: var(--primary-600);
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                order: 1;
+            }
+
+            .hero-visual {
+                order: 0;
+                margin-bottom: 2rem;
+            }
+
+            .hero-description {
+                margin: 0 auto 2.5rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+
+            .floating-card {
+                display: none;
+            }
+
+            .campuses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .events-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .community-content {
+                grid-template-columns: 1fr;
+            }
+
+            .community-visual {
+                order: -1;
+            }
+
+            .community-image {
+                height: 350px;
+            }
+
+            .consulting-card {
+                grid-template-columns: 1fr;
+            }
+
+            .consulting-visual {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.25rem;
+            }
+
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .campuses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-card {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .consulting-content {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .consulting-buttons {
+                flex-direction: column;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-brand {
+                grid-column: span 2;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.875rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-brand {
+                grid-column: span 1;
+            }
+
+            .footer-legal {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Overlay for mobile menu */
+        .nav-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-base);
+            z-index: 999;
+        }
+
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Overlay -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🚀</span>
+                CareerDev
+            </a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link">Home</a></li>
+                <li><a href="#campuses" class="nav-link">Campuses</a></li>
+                <li><a href="#courses" class="nav-link">Courses</a></li>
+                <li><a href="#events" class="nav-link">Events</a></li>
+                <li><a href="#achievements" class="nav-link">Achievements</a></li>
+                <li><a href="#community" class="nav-link">Community</a></li>
+                <li><a href="#newsletter" class="nav-link">Newsletter</a></li>
+                <li><a href="#consulting" class="nav-link">Free Consulting</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="btn-signin">Sign In</button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+
+        <div class="container">
+            <div class="hero-content fade-in">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    Join 50,000+ professionals accelerating their careers
+                </div>
+
+                <h1 class="hero-title">
+                    Transform Your Career<br>
+                    <span>Into Success Story</span>
+                </h1>
+
+                <p class="hero-description">
+                    Unlock your potential with expert guidance, industry-leading courses, 
+                    and a supportive community. Your dream career starts here.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">
+                        Get Started Free
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="#" class="btn btn-outline">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="9"/><polygon points="10 7 14 10 10 13 10 7" fill="currentColor"/></svg>
+                        Explore Platform
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="50000">0</span>
+                        <span class="stat-label">Active Learners</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="200">0</span>
+                        <span class="stat-label">Expert Mentors</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="95">0</span>
+                        <span class="stat-label">Success Rate %</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual fade-in-right">
+                <div class="hero-image-wrapper">
+                    <div class="hero-image">
+                        <div class="hero-image-content">
+                            <div class="hero-image-icon">💼</div>
+                            <div class="hero-image-text">Build Your Future</div>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-card-1">
+                        <div class="floating-card-icon purple">📈</div>
+                        <div>
+                            <div class="floating-card-text">Career Growth</div>
+                            <div class="floating-card-subtext">+45% avg increase</div>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-card-2">
+                        <div class="floating-card-icon green">✅</div>
+                        <div>
+                            <div class="floating-card-text">Job Placed</div>
+                            <div class="floating-card-subtext">15,000+ this year</div>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-card-3">
+                        <div class="floating-card-icon orange">⭐</div>
+                        <div>
+                            <div class="floating-card-text">4.9 Rating</div>
+                            <div class="floating-card-subtext">From 12k reviews</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features" id="features">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Why Choose Us</span>
+                <h2 class="section-title">Everything You Need to Succeed</h2>
+                <p class="section-subtitle">
+                    Comprehensive tools and resources designed to accelerate your professional growth
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📄</div>
+                    <h3 class="feature-title">AI Resume Builder</h3>
+                    <p class="feature-description">
+                        Create ATS-optimized resumes with our intelligent builder. Stand out to recruiters instantly.
+                    </p>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🔍</div>
+                    <h3 class="feature-title">Smart Job Search</h3>
+                    <p class="feature-description">
+                        AI-powered job matching that connects you with opportunities aligned with your skills and goals.
+                    </p>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📚</div>
+                    <h3 class="feature-title">Premium Courses</h3>
+                    <p class="feature-description">
+                        Learn from industry experts with courses designed for real-world career advancement.
+                    </p>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">Career Guidance</h3>
+                    <p class="feature-description">
+                        Get personalized mentorship and strategic advice from professionals in your field.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campuses Section -->
+    <section class="section campuses" id="campuses">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Our Locations</span>
+                <h2 class="section-title">Learn at Our World-Class Campuses</h2>
+                <p class="section-subtitle">
+                    State-of-the-art facilities across major cities, designed for optimal learning experiences
+                </p>
+            </div>
+
+            <div class="campuses-grid">
+                <div class="campus-card fade-in">
+                    <div class="campus-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <div class="campus-overlay">
+                        <span class="campus-badge">Main Campus</span>
+                        <h3 class="campus-name">San Francisco HQ</h3>
+                        <p class="campus-location">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c0 4-5 7-5 7s-5-3-5-7a5 5 0 1 1 10 0Z"/><circle cx="7" cy="6" r="1.5"/></svg>
+                            California, USA
+                        </p>
+                    </div>
+                </div>
+
+                <div class="campus-card fade-in">
+                    <div class="campus-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                    <div class="campus-overlay">
+                        <span class="campus-badge">Tech Hub</span>
+                        <h3 class="campus-name">New York Campus</h3>
+                        <p class="campus-location">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c0 4-5 7-5 7s-5-3-5-7a5 5 0 1 1 10 0Z"/><circle cx="7" cy="6" r="1.5"/></svg>
+                            New York, USA
+                        </p>
+                    </div>
+                </div>
+
+                <div class="campus-card fade-in">
+                    <div class="campus-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                    <div class="campus-overlay">
+                        <span class="campus-badge">Innovation Center</span>
+                        <h3 class="campus-name">London Campus</h3>
+                        <p class="campus-location">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c0 4-5 7-5 7s-5-3-5-7a5 5 0 1 1 10 0Z"/><circle cx="7" cy="6" r="1.5"/></svg>
+                            London, UK
+                        </p>
+                    </div>
+                </div>
+
+                <div class="campus-card fade-in">
+                    <div class="campus-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                    <div class="campus-overlay">
+                        <span class="campus-badge">Asia Pacific</span>
+                        <h3 class="campus-name">Singapore Campus</h3>
+                        <p class="campus-location">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c0 4-5 7-5 7s-5-3-5-7a5 5 0 1 1 10 0Z"/><circle cx="7" cy="6" r="1.5"/></svg>
+                            Singapore
+                        </p>
+                    </div>
+                </div>
+
+                <div class="campus-card fade-in">
+                    <div class="campus-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                    <div class="campus-overlay">
+                        <span class="campus-badge">EMEA Hub</span>
+                        <h3 class="campus-name">Dubai Campus</h3>
+                        <p class="campus-location">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c0 4-5 7-5 7s-5-3-5-7a5 5 0 1 1 10 0Z"/><circle cx="7" cy="6" r="1.5"/></svg>
+                            Dubai, UAE
+                        </p>
+                    </div>
+                </div>
+
+                <div class="campus-card fade-in">
+                    <div class="campus-image" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);"></div>
+                    <div class="campus-overlay">
+                        <span class="campus-badge">Research Center</span>
+                        <h3 class="campus-name">Toronto Campus</h3>
+                        <p class="campus-location">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c0 4-5 7-5 7s-5-3-5-7a5 5 0 1 1 10 0Z"/><circle cx="7" cy="6" r="1.5"/></svg>
+                            Toronto, Canada
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="section courses" id="courses">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Explore Courses</span>
+                <h2 class="section-title">Master Skills That Matter</h2>
+                <p class="section-subtitle">
+                    Industry-aligned courses taught by experts to keep you ahead in your career
+                </p>
+            </div>
+
+            <div class="courses-grid">
+                <div class="course-card fade-in">
+                    <div class="course-image">
+                        <span class="course-badge popular">Popular</span>
+                        <span class="course-icon">💻</span>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">Development</span>
+                        <h3 class="course-title">Full-Stack Web Development Bootcamp</h3>
+                        <div class="course-meta">
+                            <span>⏱️ 16 weeks</span>
+                            <span>⭐ 4.9</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card fade-in">
+                    <div class="course-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <span class="course-badge new">New</span>
+                        <span class="course-icon">🤖</span>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">AI & ML</span>
+                        <h3 class="course-title">Machine Learning & AI Fundamentals</h3>
+                        <div class="course-meta">
+                            <span>⏱️ 12 weeks</span>
+                            <span>⭐ 4.8</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card fade-in">
+                    <div class="course-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <span class="course-icon">📊</span>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">Data Science</span>
+                        <h3 class="course-title">Data Analytics & Visualization</h3>
+                        <div class="course-meta">
+                            <span>⏱️ 10 weeks</span>
+                            <span>⭐ 4.9</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card fade-in">
+                    <div class="course-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <span class="course-badge popular">Popular</span>
+                        <span class="course-icon">🎨</span>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">Design</span>
+                        <h3 class="course-title">UX/UI Design Masterclass</h3>
+                        <div class="course-meta">
+                            <span>⏱️ 8 weeks</span>
+                            <span>⭐ 4.9</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card fade-in">
+                    <div class="course-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <span class="course-icon">📈</span>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">Business</span>
+                        <h3 class="course-title">Digital Marketing Strategy</h3>
+                        <div class="course-meta">
+                            <span>⏱️ 6 weeks</span>
+                            <span>⭐ 4.7</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card fade-in">
+                    <div class="course-image" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                        <span class="course-badge new">New</span>
+                        <span class="course-icon">☁️</span>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">Cloud</span>
+                        <h3 class="course-title">AWS Cloud Architecture</h3>
+                        <div class="course-meta">
+                            <span>⏱️ 14 weeks</span>
+                            <span>⭐ 4.8</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card fade-in">
+                    <div class="course-image" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                        <span class="course-icon">🔒</span>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">Security</span>
+                        <h3 class="course-title">Cybersecurity Essentials</h3>
+                        <div class="course-meta">
+                            <span>⏱️ 10 weeks</span>
+                            <span>⭐ 4.8</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card fade-in">
+                    <div class="course-image" style="background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);">
+                        <span class="course-icon">📱</span>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">Mobile</span>
+                        <h3 class="course-title">React Native Development</h3>
+                        <div class="course-meta">
+                            <span>⏱️ 12 weeks</span>
+                            <span>⭐ 4.9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="section events" id="events">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Upcoming Events</span>
+                <h2 class="section-title">Connect, Learn, and Grow</h2>
+                <p class="section-subtitle">
+                    Join workshops, webinars, and networking events with industry leaders
+                </p>
+            </div>
+
+            <div class="events-grid">
+                <div class="event-card fade-in">
+                    <div class="event-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="event-date">
+                            <span class="event-date-day">15</span>
+                            <span class="event-date-month">Jan</span>
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <span class="event-type">Workshop</span>
+                        <h3 class="event-title">Resume Building Workshop</h3>
+                        <div class="event-info">
+                            <span>🕐 2:00 PM - 4:00 PM EST</span>
+                            <span>📍 San Francisco Campus</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card fade-in">
+                    <div class="event-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="event-date">
+                            <span class="event-date-day">22</span>
+                            <span class="event-date-month">Jan</span>
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <span class="event-type">Webinar</span>
+                        <h3 class="event-title">AI in the Workplace: 2025 Trends</h3>
+                        <div class="event-info">
+                            <span>🕐 11:00 AM - 12:30 PM EST</span>
+                            <span>📍 Online Event</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card fade-in">
+                    <div class="event-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="event-date">
+                            <span class="event-date-day">28</span>
+                            <span class="event-date-month">Jan</span>
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <span class="event-type">Networking</span>
+                        <h3 class="event-title">Tech Career Fair 2025</h3>
+                        <div class="event-info">
+                            <span>🕐 9:00 AM - 5:00 PM EST</span>
+                            <span>📍 New York Campus</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="section achievements" id="achievements">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label" style="color: var(--primary-400);">Our Impact</span>
+                <h2 class="section-title">Numbers That Speak</h2>
+                <p class="section-subtitle">
+                    Our track record of transforming careers and creating success stories
+                </p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card fade-in">
+                    <div class="stat-icon">👨‍🎓</div>
+                    <div class="stat-value" data-target="50000">0</div>
+                    <div class="stat-title">Students Enrolled</div>
+                </div>
+
+                <div class="stat-card fade-in">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-value" data-target="95">0</div>
+                    <div class="stat-title">Placement Rate %</div>
+                </div>
+
+                <div class="stat-card fade-in">
+                    <div class="stat-icon">🌍</div>
+                    <div class="stat-value" data-target="120">0</div>
+                    <div class="stat-title">Countries Reached</div>
+                </div>
+
+                <div class="stat-card fade-in">
+                    <div class="stat-icon">💼</div>
+                    <div class="stat-value" data-target="500">0</div>
+                    <div class="stat-title">Partner Companies</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="section community" id="community">
+        <div class="container">
+            <div class="community-content">
+                <div class="community-text fade-in-left">
+                    <h2>Join a Community of <br>Ambitious Professionals</h2>
+                    <p>
+                        Connect with like-minded individuals, share experiences, and grow together. 
+                        Our community is your support system for career success.
+                    </p>
+
+                    <div class="community-stats-row">
+                        <div class="community-avatars">
+                            <div class="community-avatar">JD</div>
+                            <div class="community-avatar">KL</div>
+                            <div class="community-avatar">MN</div>
+                            <div class="community-avatar">OP</div>
+                            <div class="community-avatar more">+50K</div>
+                        </div>
+                        <div class="community-count">
+                            <strong>50,000+</strong> members worldwide
+                        </div>
+                    </div>
+
+                    <div class="community-features">
+                        <div class="community-feature">
+                            <div class="community-feature-icon">
+                                <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <span>Exclusive networking events and meetups</span>
+                        </div>
+                        <div class="community-feature">
+                            <div class="community-feature-icon">
+                                <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <span>Access to industry mentors and experts</span>
+                        </div>
+                        <div class="community-feature">
+                            <div class="community-feature-icon">
+                                <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <span>Job referrals from community members</span>
+                        </div>
+                        <div class="community-feature">
+                            <div class="community-feature-icon">
+                                <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <span>Collaborative projects and hackathons</span>
+                        </div>
+                    </div>
+
+                    <a href="#" class="btn btn-primary">
+                        Join Community
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+
+                <div class="community-visual fade-in-right">
+                    <div class="community-image">
+                        <div class="hero-image-content">
+                            <div class="hero-image-icon">🤝</div>
+                            <div class="hero-image-text">Stronger Together</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="section newsletter" id="newsletter">
+        <div class="container">
+            <div class="newsletter-card fade-in">
+                <div class="newsletter-content">
+                    <div class="newsletter-icon">📬</div>
+                    <h2 class="newsletter-title">Stay Ahead of the Curve</h2>
+                    <p class="newsletter-description">
+                        Get weekly insights on career trends, job opportunities, and exclusive resources 
+                        delivered straight to your inbox.
+                    </p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                    <p class="newsletter-note">✨ Join 25,000+ subscribers. Unsubscribe anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consulting CTA Section -->
+    <section class="section consulting" id="consulting">
+        <div class="container">
+            <div class="consulting-card fade-in">
+                <div class="consulting-content">
+                    <span class="consulting-badge">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="7"/><path d="M8 5v3l2 2"/></svg>
+                        Limited Availability
+                    </span>
+                    <h2 class="consulting-title">Get Your Free Career Consultation</h2>
+                    <p class="consulting-description">
+                        Schedule a personalized 30-minute session with our career experts. 
+                        Get actionable advice tailored to your goals and experience.
+                    </p>
+
+                    <div class="consulting-features">
+                        <div class="consulting-feature">
+                            <span class="consulting-feature-icon">✓</span>
+                            Career path analysis
+                        </div>
+                        <div class="consulting-feature">
+                            <span class="consulting-feature-icon">✓</span>
+                            Skills assessment
+                        </div>
+                        <div class="consulting-feature">
+                            <span class="consulting-feature-icon">✓</span>
+                            Resume review
+                        </div>
+                        <div class="consulting-feature">
+                            <span class="consulting-feature-icon">✓</span>
+                            Industry insights
+                        </div>
+                    </div>
+
+                    <div class="consulting-buttons">
+                        <a href="#" class="btn btn-primary">
+                            Book Free Session
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="14" rx="2"/><path d="M16 2v4M8 2v4M3 10h14"/></svg>
+                        </a>
+                        <a href="#" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+
+                <div class="consulting-visual">
+                    <div class="consulting-image-content">
+                        <div class="consulting-image-icon">🎯</div>
+                        <div class="consulting-image-text">Your Success Starts Here</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <span class="footer-logo-icon">🚀</span>
+                        CareerDev
+                    </a>
+                    <p class="footer-description">
+                        Empowering professionals worldwide to achieve their career aspirations 
+                        through expert guidance, quality education, and a supportive community.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                        <a href="#" class="social-link" aria-label="Facebook">f</a>
+                        <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Features</a></li>
+                        <li><a href="#" class="footer-link">Courses</a></li>
+                        <li><a href="#" class="footer-link">Pricing</a></li>
+                        <li><a href="#" class="footer-link">Enterprise</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Blog</a></li>
+                        <li><a href="#" class="footer-link">Career Guide</a></li>
+                        <li><a href="#" class="footer-link">Success Stories</a></li>
+                        <li><a href="#" class="footer-link">Help Center</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">About Us</a></li>
+                        <li><a href="#" class="footer-link">Careers</a></li>
+                        <li><a href="#" class="footer-link">Press</a></li>
+                        <li><a href="#" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link">Terms of Service</a></li>
+                        <li><a href="#" class="footer-link">Cookie Policy</a></li>
+                        <li><a href="#" class="footer-link">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2025 CareerDev. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ========================================
+           JAVASCRIPT FUNCTIONALITY
+           ======================================== */
+
+        // DOM Elements
+        const navbar = document.getElementById('navbar');
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const navOverlay = document.getElementById('navOverlay');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        // ========================================
+        // NAVBAR SCROLL EFFECT
+        // ========================================
+        function handleNavbarScroll() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+
+        window.addEventListener('scroll', handleNavbarScroll);
+
+        // ========================================
+        // MOBILE MENU TOGGLE
+        // ========================================
+        function toggleMobileMenu() {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            navOverlay.classList.toggle('active');
+            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        menuToggle.addEventListener('click', toggleMobileMenu);
+        navOverlay.addEventListener('click', toggleMobileMenu);
+
+        // Close menu when clicking nav links
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (navMenu.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // ========================================
+        // SMOOTH SCROLLING FOR NAV LINKS
+        // ========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ========================================
+        // SCROLL REVEAL ANIMATIONS
+        // ========================================
+        function revealOnScroll() {
+            const elements = document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right');
+            const windowHeight = window.innerHeight;
+
+            elements.forEach((element, index) => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    // Add staggered delay for grid items
+                    setTimeout(() => {
+                        element.classList.add('visible');
+                    }, index * 50);
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // ========================================
+        // COUNTER ANIMATION
+        // ========================================
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-value, .stat-number');
+            const speed = 200;
+
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                if (!target) return;
+
+                const increment = target / speed;
+                let count = 0;
+
+                const updateCount = () => {
+                    count += increment;
+                    if (count < target) {
+                        counter.textContent = Math.ceil(count).toLocaleString();
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        counter.textContent = target.toLocaleString();
+                        // Add plus sign for larger numbers
+                        if (target >= 1000) {
+                            counter.textContent = target.toLocaleString() + '+';
+                        } else if (counter.classList.contains('stat-value') && target < 100) {
+                            counter.textContent = target + '%';
+                        }
+                    }
+                };
+
+                // Start animation when element is visible
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCount();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                observer.observe(counter);
+            });
+        }
+
+        window.addEventListener('load', animateCounters);
+
+        // ========================================
+        // NEWSLETTER FORM HANDLING
+        // ========================================
+        const newsletterForm = document.getElementById('newsletterForm');
+
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            
+            // Simulate form submission
+            const btn = this.querySelector('.newsletter-btn');
+            const originalText = btn.textContent;
+            btn.textContent = 'Subscribing...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.textContent = 'Subscribed! ✓';
+                btn.style.background = '#10b981';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                    this.reset();
+                }, 2000);
+            }, 1000);
+        });
+
+        // ========================================
+        // PARALLAX EFFECT FOR HERO SHAPES
+        // ========================================
+        function parallaxEffect(e) {
+            const shapes = document.querySelectorAll('.shape');
+            const moveX = (e.clientX - window.innerWidth / 2) / 50;
+            const moveY = (e.clientY - window.innerHeight / 2) / 50;
+
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 0.5;
+                shape.style.transform = `translate(${moveX * speed}px, ${moveY * speed}px)`;
+            });
+        }
+
+        document.addEventListener('mousemove', parallaxEffect);
+
+        // ========================================
+        // ACTIVE NAV LINK ON SCROLL
+        // ========================================
+        function setActiveNavLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollY = window.pageYOffset;
+
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute('id');
+                const navLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    if (navLink) navLink.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', setActiveNavLink);
+
+        // ========================================
+        // CARD HOVER EFFECTS (Touch Support)
+        // ========================================
+        const cards = document.querySelectorAll('.feature-card, .course-card, .event-card, .campus-card');
+
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+
+        // ========================================
+        // INITIALIZE ON LOAD
+        // ========================================
+        window.addEventListener('load', () => {
+            // Trigger initial scroll checks
+            handleNavbarScroll();
+            revealOnScroll();
+            setActiveNavLink();
+
+            // Add loaded class for any initial animations
+            document.body.classList.add('loaded');
+        });
+
+        // ========================================
+        // RESIZE HANDLER
+        // ========================================
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                // Reset mobile menu on resize to desktop
+                if (window.innerWidth > 992 && navMenu.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            }, 250);
+        });
+    </script>
+</body>
+</html>
